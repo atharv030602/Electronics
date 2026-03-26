@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectroMart - Products</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">ElectroMart</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <form class="d-flex mx-auto search-box my-3 my-lg-0" id="search-form" action="products.html" method="get">
+        <input class="form-control" id="search-input" name="search" type="search" placeholder="Search electronics..." />
+        <i class="bi bi-search"></i>
+      </form>
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="signup.html">Sign Up</a></li>
+        <li class="nav-item"><a class="nav-link" href="wishlist.html"><i class="bi bi-heart"></i> Wishlist (<span id="wishlist-count">0</span>)</a></li>
+        <li class="nav-item"><a class="nav-link" href="cart.html"><i class="bi bi-cart3"></i> Cart (<span id="cart-count">0</span>)</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="section-padding">
+  <div class="container">
+    <h2 class="section-title text-center">All Products</h2>
+    <p class="section-subtitle text-center">Browse our featured electronics</p>
+
+    <div class="filter-section mb-4">
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+        <strong class="me-2">Category:</strong>
+        <button class="btn btn-sm btn-custom filter-btn" data-filter="all" onclick="filterProducts(null, null)">All</button>
+        <button class="btn btn-sm btn-outline-custom filter-btn" data-category="Mobile" onclick="filterProducts('Mobile', null)">Mobiles</button>
+        <button class="btn btn-sm btn-outline-custom filter-btn" data-category="Laptop" onclick="filterProducts('Laptop', null)">Laptops</button>
+        <button class="btn btn-sm btn-outline-custom filter-btn" data-category="Headphones" onclick="filterProducts('Headphones', null)">Headphones</button>
+      </div>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <strong class="me-2">Brand:</strong>
+        <button class="btn btn-sm btn-outline-custom filter-btn" data-brand="Apple" onclick="filterProducts(null, 'Apple')">Apple</button>
+        <button class="btn btn-sm btn-outline-custom filter-btn" data-brand="Samsung" onclick="filterProducts(null, 'Samsung')">Samsung</button>
+        <button class="btn btn-sm btn-outline-custom filter-btn" data-brand="OnePlus" onclick="filterProducts(null, 'OnePlus')">OnePlus</button>
+        <button class="btn btn-sm btn-outline-custom filter-btn" data-brand="Sony" onclick="filterProducts(null, 'Sony')">Sony</button>
+        <button class="btn btn-sm btn-outline-custom filter-btn" data-brand="Redmi" onclick="filterProducts(null, 'Redmi')">Redmi</button>
+        <button class="btn btn-sm btn-outline-custom filter-btn" data-brand="Dell" onclick="filterProducts(null, 'Dell')">Dell</button>
+      </div>
+    </div>
+
+    <div class="row g-4" id="products-grid">
+
+      <!-- iPhone -->
+      <div class="col-md-6 col-lg-3 product-col" data-category="Mobile" data-brand="Apple">
+        <div class="product-card">
+          <img src="images/mobiles/15promax.png" class="product-img" alt="iPhone 15 Pro Max">
+          <div class="card-body text-center">
+            <h5 class="product-title">iPhone 15 Pro Max</h5>
+            <p class="product-price">&#8377;1,59,999</p>
+            <button class="btn btn-custom w-100 mb-2" onclick="addToCart({name:'iPhone 15 Pro Max',price:159999,category:'Mobile',image:'images/mobiles/15promax.png'})">Add to Cart</button>
+            <button class="btn btn-outline-custom w-100" onclick="addToWishlist({name:'iPhone 15 Pro Max',price:159999,category:'Mobile',image:'images/mobiles/15promax.png'})">Wishlist</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Samsung -->
+      <div class="col-md-6 col-lg-3 product-col" data-category="Mobile" data-brand="Samsung">
+        <div class="product-card">
+          <img src="images/mobiles/s24.jpg" class="product-img" alt="Samsung S24 Ultra">
+          <div class="card-body text-center">
+            <h5 class="product-title">Samsung S24 Ultra</h5>
+            <p class="product-price">&#8377;1,29,999</p>
+            <button class="btn btn-custom w-100 mb-2" onclick="addToCart({name:'Samsung S24 Ultra',price:129999,category:'Mobile',image:'images/mobiles/s24.jpg'})">Add to Cart</button>
+            <button class="btn btn-outline-custom w-100" onclick="addToWishlist({name:'Samsung S24 Ultra',price:129999,category:'Mobile',image:'images/mobiles/s24.jpg'})">Wishlist</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- OnePlus -->
+      <div class="col-md-6 col-lg-3 product-col" data-category="Mobile" data-brand="OnePlus">
+        <div class="product-card">
+          <img src="images/mobiles/oneplus12.jpg" class="product-img" alt="OnePlus 12">
+          <div class="card-body text-center">
+            <h5 class="product-title">OnePlus 12</h5>
+            <p class="product-price">&#8377;64,999</p>
+            <button class="btn btn-custom w-100 mb-2" onclick="addToCart({name:'OnePlus 12',price:64999,category:'Mobile',image:'images/mobiles/oneplus12.jpg'})">Add to Cart</button>
+            <button class="btn btn-outline-custom w-100" onclick="addToWishlist({name:'OnePlus 12',price:64999,category:'Mobile',image:'images/mobiles/oneplus12.jpg'})">Wishlist</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTHING -->
+      <div class="col-md-6 col-lg-3 product-col" data-category="Mobile" data-brand="NOTHING">
+        <div class="product-card">
+          <img src="images/mobiles/nothing.jpg" class="product-img" alt="NOTHING 4a">
+          <div class="card-body text-center">
+            <h5 class="product-title">NOTHING 4a</h5>
+            <p class="product-price">&#8377;24,999</p>
+            <button class="btn btn-custom w-100 mb-2" onclick="addToCart({name:'NOTHING 4a',price:24999,category:'Mobile',image:'images/mobiles/nothing.jpg'})">Add to Cart</button>
+            <button class="btn btn-outline-custom w-100" onclick="addToWishlist({name:'NOTHING 4a',price:24999,category:'Mobile',image:'images/mobiles/nothing.jpg'})">Wishlist</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MacBook -->
+      <div class="col-md-6 col-lg-3 product-col" data-category="Laptop" data-brand="Apple">
+        <div class="product-card">
+          <img src="images/laptops/macbook.jpg" class="product-img" alt="MacBook Air M2">
+          <div class="card-body text-center">
+            <h5 class="product-title">MacBook Air M2</h5>
+            <p class="product-price">&#8377;1,09,999</p>
+            <button class="btn btn-custom w-100 mb-2" onclick="addToCart({name:'MacBook Air M2',price:109999,category:'Laptop',image:'images/laptops/macbook.jpg'})">Add to Cart</button>
+            <button class="btn btn-outline-custom w-100" onclick="addToWishlist({name:'MacBook Air M2',price:109999,category:'Laptop',image:'images/laptops/macbook.jpg'})">Wishlist</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MSI -->
+      <div class="col-md-6 col-lg-3 product-col" data-category="Laptop" data-brand="MSI">
+        <div class="product-card">
+          <img src="images/laptops/msi.jpg" class="product-img" alt="MSI">
+          <div class="card-body text-center">
+            <h5 class="product-title">MSI</h5>
+            <p class="product-price">&#8377;99,999</p>
+            <button class="btn btn-custom w-100 mb-2" onclick="addToCart({name:'MSI',price:99999,category:'Laptop',image:'images/laptops/msi.jpg'})">Add to Cart</button>
+            <button class="btn btn-outline-custom w-100" onclick="addToWishlist({name:'MSI',price:99999,category:'Laptop',image:'images/laptops/msi.jpg'})">Wishlist</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HP -->
+      <div class="col-md-6 col-lg-3 product-col" data-category="Laptop" data-brand="HP">
+        <div class="product-card">
+          <img src="images/laptops/omnibook.jpg" class="product-img" alt="HP">
+          <div class="card-body text-center">
+            <h5 class="product-title">Omnibook</h5>
+            <p class="product-price">&#8377;80,999</p>
+            <button class="btn btn-custom w-100 mb-2" onclick="addToCart({name:'Omnibook',price:80999,category:'Laptop',image:'images/laptops/omnibook.jpg'})">Add to Cart</button>
+            <button class="btn btn-outline-custom w-100" onclick="addToWishlist({name:'Omnibook',price:80999,category:'Laptop',image:'images/laptops/omnibook.jpg'})">Wishlist</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MSI -->
+      <div class="col-md-6 col-lg-3 product-col" data-category="Laptop" data-brand="HP">
+        <div class="product-card">
+          <img src="images/laptops/zenbook.jpg" class="product-img" alt="HP">
+          <div class="card-body text-center">
+            <h5 class="product-title">Zenbook</h5>
+            <p class="product-price">&#8377;89,999</p>
+            <button class="btn btn-custom w-100 mb-2" onclick="addToCart({name:'zenbook',price:89999,category:'Laptop',image:'images/laptops/zenboook.jpg'})">Add to Cart</button>
+            <button class="btn btn-outline-custom w-100" onclick="addToWishlist({name:'zenbook',price:89999,category:'Laptop',image:'images/laptops/zenbook.jpg'})">Wishlist</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sony XM5 -->
+      <div class="col-md-6 col-lg-3 product-col" data-category="Headphones" data-brand="Sony">
+        <div class="product-card">
+          <img src="images/headphones/xm5.jpg" class="product-img" alt="Sony XM5">
+          <div class="card-body text-center">
+            <h5 class="product-title">Sony WH-1000XM5</h5>
+            <p class="product-price">&#8377;29,999</p>
+            <button class="btn btn-custom w-100 mb-2" onclick="addToCart({name:'Sony WH-1000XM5',price:29999,category:'Headphones',image:'images/headphones/xm5.jpg'})">Add to Cart</button>
+            <button class="btn btn-outline-custom w-100" onclick="addToWishlist({name:'Sony WH-1000XM5',price:29999,category:'Headphones',image:'images/headphones/xm5.jpg'})">Wishlist</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AirPods -->
+      <div class="col-md-6 col-lg-3 product-col" data-category="Headphones" data-brand="Apple">
+        <div class="product-card">
+          <img src="images/headphones/airpods.jpg" class="product-img" alt="AirPods Pro">
+          <div class="card-body text-center">
+            <h5 class="product-title">AirPods Pro</h5>
+            <p class="product-price">&#8377;24,999</p>
+            <button class="btn btn-custom w-100 mb-2" onclick="addToCart({name:'AirPods Pro',price:24999,category:'Headphones',image:'images/headphones/airpods.jpg'})">Add to Cart</button>
+            <button class="btn btn-outline-custom w-100" onclick="addToWishlist({name:'AirPods Pro',price:24999,category:'Headphones',image:'images/headphones/airpods.jpg'})">Wishlist</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 product-col" data-category="Headphones" data-brand="SkullCandy">
+        <div class="product-card">
+          <img src="images/headphones/skull.jpg" class="product-img" alt="SkullCandy">
+          <div class="card-body text-center">
+            <h5 class="product-title">SkullCandy</h5>
+            <p class="product-price">&#8377;19,999</p>
+            <button class="btn btn-custom w-100 mb-2" onclick="addToCart({name:'SkullCandy',price:19999,category:'Headphones',image:'images/headphones/skull.jpg'})">Add to Cart</button>
+            <button class="btn btn-outline-custom w-100" onclick="addToWishlist({name:'SkullCandy',price:19999,category:'Headphones',image:'images/headphones/skull.jpg'})">Wishlist</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 product-col" data-category="Headphones" data-brand="Marshal">
+        <div class="product-card">
+          <img src="images/headphones/marshal.jpg" class="product-img" alt="Marshal">
+          <div class="card-body text-center">
+            <h5 class="product-title">Marshal</h5>
+            <p class="product-price">&#8377;35,999</p>
+            <button class="btn btn-custom w-100 mb-2" onclick="addToCart({name:'Marshal',price:35999,category:'Headphones',image:'images/headphones/marshal.jpg'})">Add to Cart</button>
+            <button class="btn btn-outline-custom w-100" onclick="addToWishlist({name:'Marshal',price:35999,category:'Headphones',image:'images/headphones/marshal.jpg'})">Wishlist</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="no-products" class="empty-state" style="display:none;">
+      <h3>No Products Found</h3>
+      <p class="text-muted">No products available for this filter.</p>
+      <button class="btn btn-custom mt-3 px-4 py-2" onclick="filterProducts(null, null)">View All Products</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer bg-dark text-white pt-5 pb-3 mt-5">
+  <div class="container">
+    <div class="row">
+
+      <!-- Brand -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold">ElectroMart</h5>
+        <p>Your one-stop destination for latest electronics, gadgets & accessories.</p>
+        <div>
+          <i class="bi bi-facebook me-2"></i>
+          <i class="bi bi-instagram me-2"></i>
+          <i class="bi bi-twitter-x me-2"></i>
+          <i class="bi bi-youtube"></i>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-2 mb-4">
+        <h6 class="fw-semibold">Quick Links</h6>
+        <ul class="list-unstyled">
+          <li><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+          <li><a href="products.html" class="text-white text-decoration-none">Products</a></li>
+          <li><a href="cart.html" class="text-white text-decoration-none">Cart</a></li>
+          <li><a href="wishlist.html" class="text-white text-decoration-none">Wishlist</a></li>
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold">Categories</h6>
+        <ul class="list-unstyled">
+          <li><a href="products.html?category=Mobile" class="text-white text-decoration-none">Mobiles</a></li>
+          <li><a href="products.html?category=Laptop" class="text-white text-decoration-none">Laptops</a></li>
+          <li><a href="products.html?category=Headphones" class="text-white text-decoration-none">Headphones</a></li>
+          <li><a href="products.html?category=Smartwatch" class="text-white text-decoration-none">Smartwatches</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-semibold">Contact</h6>
+        <p class="mb-1"><i class="bi bi-envelope"></i> support@electromart.com</p>
+        <p class="mb-1"><i class="bi bi-telephone"></i> +91 98765 43210</p>
+        <p><i class="bi bi-geo-alt"></i> Mumbai, India</p>
+      </div>
+
+    </div>
+
+    <hr class="border-light" />
+
+    <div class="text-center small">
+      © 2026 ElectroMart. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
